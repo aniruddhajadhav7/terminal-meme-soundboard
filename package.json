@@ -1,0 +1,106 @@
+{
+  "name": "terminal-meme-soundboard",
+  "displayName": "Terminal Meme Soundboard",
+  "description": "Play meme sounds when terminal commands succeed or fail. Because debugging deserves a soundtrack.",
+  "version": "1.0.0",
+  "publisher": "aniruddhajadhav7",
+  "author": {
+    "name": "Aniruddha Adhikrao Jadhav",
+    "url": "https://github.com/aniruddhajadhav7"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1a1a2e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aniruddhajadhav7/terminal-meme-soundboard"
+  },
+  "bugs": {
+    "url": "https://github.com/aniruddhajadhav7/terminal-meme-soundboard/issues"
+  },
+  "homepage": "https://github.com/aniruddhajadhav7/terminal-meme-soundboard#readme",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "meme",
+    "sound",
+    "fun",
+    "productivity",
+    "soundboard"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onTerminalShellIntegration"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalMeme.toggleSounds",
+        "title": "Terminal Meme: Toggle Sounds"
+      },
+      {
+        "command": "terminalMeme.testSuccess",
+        "title": "Terminal Meme: Test Success Sound"
+      },
+      {
+        "command": "terminalMeme.testError",
+        "title": "Terminal Meme: Test Error Sound"
+      },
+      {
+        "command": "terminalMeme.resetRotation",
+        "title": "Terminal Meme: Reset Sound Rotation"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Meme Soundboard",
+      "properties": {
+        "terminalMeme.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the Terminal Meme Soundboard."
+        },
+        "terminalMeme.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Playback volume (0.0 = silent, 1.0 = full volume)."
+        },
+        "terminalMeme.enableSuccess": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when a terminal command succeeds (exit code 0)."
+        },
+        "terminalMeme.enableError": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when a terminal command fails (non-zero exit code)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.109.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
