@@ -102,7 +102,7 @@ function registerCommands(
     // Toggle enabled / disabled
     vscode.commands.registerCommand('terminalMeme.toggleSounds', () => {
       Settings.enabled = !Settings.enabled;
-      const state = Settings.enabled ? 'ON 🔊' : 'OFF 🔇';
+      const state = Settings.enabled ? 'OFF 🔇' : 'ON 🔊';
       vscode.window.showInformationMessage(
         `Terminal Meme Soundboard is now ${state}`
       );
